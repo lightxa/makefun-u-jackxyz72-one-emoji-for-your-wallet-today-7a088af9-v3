@@ -53,7 +53,11 @@ def output_dir() -> str:
 def main() -> int:
     """Build, gate-check, and write the single-emoji entry."""
     entry = build_entry()
-    gate_check(entry)
+    try:
+        gate_check(entry)
+    except ValueError as error:
+        print(f"entry rejected by gate check: {error}", file=sys.stderr)
+        return 1
 
     directory = output_dir()
     os.makedirs(directory, exist_ok=True)
