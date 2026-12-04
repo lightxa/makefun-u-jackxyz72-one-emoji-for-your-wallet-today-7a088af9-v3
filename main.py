@@ -13,6 +13,10 @@ import unicodedata
 from pathlib import Path
 
 
+# ---------------------------------------------------------------------------
+# Section 1: constants
+# ---------------------------------------------------------------------------
+
 # The chosen glyph, spelled out by code point so there is no doubt
 # about which character lands in the output file.
 # U+1FA78 DROP OF BLOOD: the wallet is bleeding.
@@ -26,6 +30,10 @@ GATE_MAX_CHARS = 280
 DEFAULT_OUTPUT_DIR = "/output"
 OUTPUT_FILENAME = "entry.txt"
 
+
+# ---------------------------------------------------------------------------
+# Section 2: entry construction
+# ---------------------------------------------------------------------------
 
 def chosen_glyph() -> str:
     """Return the single emoji this entry stands behind."""
@@ -44,6 +52,10 @@ def build_entry_text() -> str:
     """Compose the complete file contents: one glyph, no extras."""
     return chosen_glyph()
 
+
+# ---------------------------------------------------------------------------
+# Section 3: gate check
+# ---------------------------------------------------------------------------
 
 def passes_gate(text: str) -> bool:
     """Self-check: text must be exactly one emoji inside the gate.
@@ -69,6 +81,10 @@ def passes_gate(text: str) -> bool:
     return True
 
 
+# ---------------------------------------------------------------------------
+# Section 4: encoding and output
+# ---------------------------------------------------------------------------
+
 def encode_entry(text: str) -> bytes:
     """Encode the entry as UTF-8 and prove it round-trips cleanly.
 
@@ -92,6 +108,10 @@ def write_entry(text: str, output_dir: Path) -> Path:
     target.write_bytes(encode_entry(text))
     return target
 
+
+# ---------------------------------------------------------------------------
+# Section 5: entrypoint
+# ---------------------------------------------------------------------------
 
 def main() -> int:
     """Build the entry, gate-check it, then write it out."""
